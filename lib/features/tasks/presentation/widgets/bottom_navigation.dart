@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:untitled1/presentation/features/pages/task_calendar.dart';
-import 'package:untitled1/presentation/features/pages/task_list_page.dart';
-import 'package:untitled1/presentation/features/pages/task_setting.dart';
-import 'package:untitled1/presentation/features/pages/task_stats.dart';
-import 'package:untitled1/presentation/features/tasks/controller/bottom_navigation_controller.dart';
 
+import '../../controller/bottom_navigation_controller.dart';
+import '../pages/task_calendar.dart';
+import '../pages/task_list_page.dart';
+import '../pages/task_setting.dart';
+import '../pages/task_stats.dart';
 class BottomNavigation extends StatefulWidget {
   const BottomNavigation({super.key});
 
