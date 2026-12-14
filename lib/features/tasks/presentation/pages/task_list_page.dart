@@ -234,11 +234,13 @@ class TaskListPage extends StatelessWidget {
                           Spacer(),
                           Checkbox(
                             activeColor: Colors.deepPurple,
+                            checkColor: Colors.white,
                             value: data.isCompleted,
                             onChanged: (value) {
                               controller.updateTask(
                                 data.id,
                                 value ?? false,
+                                data.dueDate,
                               );
                             },
                           ),

@@ -37,8 +37,9 @@ class TaskModelResponse {
   int? id;
   String? title;
   bool? isCompleted;
+  DateTime dueDate;
 
-  TaskModelResponse({this.id, this.title, this.isCompleted});
+  TaskModelResponse({this.id, this.title, this.isCompleted,required this.dueDate});
 
   factory TaskModelResponse.fromJson(String str) =>
       TaskModelResponse.fromMap(json.decode(str));
@@ -50,12 +51,16 @@ class TaskModelResponse {
         id: json["id"],
         title: json["title"],
         isCompleted: json["is_completed"],
+        dueDate: json["due_date"] != null
+            ? DateTime.parse(json["due_date"])
+            : DateTime.now(),
       );
 
   Map<String, dynamic> toMap() => {
     "id": id,
     "title": title,
     "is_completed": isCompleted,
+    "due_date": dueDate.toUtc().toIso8601String(),
   };
 
   ///Model to entity mapping
@@ -64,6 +69,8 @@ class TaskModelResponse {
       id: id ?? 0,
       title: title ?? '',
       isCompleted: isCompleted ?? false,
+      dueDate: dueDate
+
     );
   }
 }

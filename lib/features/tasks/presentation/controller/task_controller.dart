@@ -11,6 +11,8 @@ class TaskController extends GetxController {
   final RxBool isLoadingUpdatedTask = false.obs;
   final TaskRepository taskRepository;
   final searchToggle = false.obs;
+  final Rx<DateTime> selectedDay = DateTime.now().obs;
+  final Rx<DateTime> focusedDay = DateTime.now().obs;
 
   TaskController({required this.taskRepository});
 
@@ -33,7 +35,7 @@ class TaskController extends GetxController {
     }
   }
 
-  Future<void> updateTask(int id, bool isCompleted) async {
+  Future<void> updateTask(int id, bool isCompleted, DateTime dueDate) async {
     try {
       isLoadingUpdatedTask.value = true;
       final index = tasks.indexWhere((tasks) => tasks.id == id);
@@ -43,8 +45,13 @@ class TaskController extends GetxController {
         id,
         currentTask.title,
         isCompleted,
+        dueDate,
       );
       tasks[index] = updatedTask;
+      final searchIndex = searchTasks.indexWhere((task) => task.id == id);
+      if (searchIndex != -1) {
+        searchTasks[searchIndex] = updatedTask;
+      }
     } catch (e) {
       print(e.toString());
     } finally {
@@ -76,13 +83,30 @@ class TaskController extends GetxController {
     }
   }
 
-  Future <void> search(String text)async{
-    final result = tasks.where((task)=>task.title.toLowerCase().contains(text.toLowerCase())).toList();
-  searchTasks.assignAll(result);
+  Future<void> search(String text) async {
+    final result = tasks
+        .where((task) => task.title.toLowerCase().contains(text.toLowerCase()))
+        .toList();
+    searchTasks.assignAll(result);
   }
 
-  Future<void> toggle()async{
-    searchToggle.value =  !searchToggle.value;
+  Future<void> toggle() async {
+    searchToggle.value = !searchToggle.value;
+  }
+
+  void onSelectedDate(DateTime currentSelected, DateTime focusedSelected) {
+    selectedDay.value = currentSelected;
+    focusedDay.value = focusedSelected;
+  }
+
+  List<Task> getTaskForSelectedDay() {
+    final results = tasks.where(
+      (task) =>
+          task.dueDate.day == selectedDay.value.day &&
+          task.dueDate.month == selectedDay.value.month &&
+          task.dueDate.year == selectedDay.value.year,
+    ).toList();
+    return results;
   }
 
 }

@@ -22,9 +22,9 @@ class TaskRepositoryImpl implements TaskRepository {
   }
 
   @override
-  Future<Task> updateTask(int id, String title, bool isCompleted) async {
+  Future<Task> updateTask(int id, String title, bool isCompleted ,DateTime dueDate) async {
     final uri = Uri.parse(ApiEndpoints.putTask(id));
-    var body = {'title': title, 'isCompleted': isCompleted};
+    var body = {'title': title, 'isCompleted': isCompleted,'dueDate':dueDate.toUtc().toIso8601String()};
     final response = await http.put(
       uri,
       headers: {'Content-Type': 'application/json'},
