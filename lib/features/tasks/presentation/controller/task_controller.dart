@@ -63,6 +63,7 @@ class TaskController extends GetxController {
     try {
       isLoadingAddTask.value = true;
       final result = await taskRepository.addTask(title);
+      tasks.add(result);
       searchTasks.add(result);
     } catch (e) {
       print(e.toString());
@@ -75,6 +76,7 @@ class TaskController extends GetxController {
     try {
       isLoadingDeleteTask.value = true;
       final result = await taskRepository.deleteTask(id);
+      tasks.removeWhere((task) => task.id == result.id);
       searchTasks.removeWhere((task) => task.id == result.id);
     } catch (e) {
       print(e.toString());

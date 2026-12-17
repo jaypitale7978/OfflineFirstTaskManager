@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 
 import 'package:untitled1/features/tasks/domain/entities/task.dart';
@@ -8,7 +9,8 @@ class TaskModel {
 
   TaskModel({this.message, this.tasks});
 
-  factory TaskModel.fromJson(String str) => TaskModel.fromMap(json.decode(str));
+  factory TaskModel.fromJson(String str) =>
+      TaskModel.fromMap(json.decode(str));
 
   String toJson() => json.encode(toMap());
 
@@ -17,19 +19,23 @@ class TaskModel {
     tasks: json["tasks"] == null
         ? []
         : List<TaskModelResponse>.from(
-            json["tasks"]!.map((x) => TaskModelResponse.fromMap(x)),
-          ),
+      json["tasks"].map(
+            (x) => TaskModelResponse.fromMap(x),
+      ),
+    ),
   );
 
   Map<String, dynamic> toMap() => {
     "message": message,
     "tasks": tasks == null
         ? []
-        : List<dynamic>.from(tasks!.map((x) => x.toMap())),
+        : List<dynamic>.from(
+      tasks!.map((x) => x.toMap()),
+    ),
   };
 
-  List<Task>toEntityList(){
-    return (tasks?? []).map((e)=>e.toEntity()).toList();
+  List<Task> toEntityList() {
+    return (tasks ?? []).map((e) => e.toEntity()).toList();
   }
 }
 
@@ -38,8 +44,15 @@ class TaskModelResponse {
   String? title;
   bool? isCompleted;
   DateTime dueDate;
+  DateTime? completedAt;
 
-  TaskModelResponse({this.id, this.title, this.isCompleted,required this.dueDate});
+  TaskModelResponse({
+    this.id,
+    this.title,
+    this.isCompleted,
+    required this.dueDate,
+    this.completedAt,
+  });
 
   factory TaskModelResponse.fromJson(String str) =>
       TaskModelResponse.fromMap(json.decode(str));
@@ -54,6 +67,9 @@ class TaskModelResponse {
         dueDate: json["due_date"] != null
             ? DateTime.parse(json["due_date"])
             : DateTime.now(),
+        completedAt: json["completed_at"] != null
+            ? DateTime.parse(json["completed_at"])
+            : null,
       );
 
   Map<String, dynamic> toMap() => {
@@ -61,16 +77,17 @@ class TaskModelResponse {
     "title": title,
     "is_completed": isCompleted,
     "due_date": dueDate.toUtc().toIso8601String(),
+    "completed_at": completedAt?.toUtc().toIso8601String(),
   };
 
-  ///Model to entity mapping
+  // Model to Entity mapping
   Task toEntity() {
     return Task(
       id: id ?? 0,
       title: title ?? '',
       isCompleted: isCompleted ?? false,
-      dueDate: dueDate
-
+      dueDate: dueDate,
+      completedAt: completedAt,
     );
   }
 }

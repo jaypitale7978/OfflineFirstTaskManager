@@ -26,6 +26,7 @@ class _TaskStatsState extends State<TaskStats>
 
   @override
   void dispose() {
+    super.dispose();
     _tabController.dispose();
   }
 

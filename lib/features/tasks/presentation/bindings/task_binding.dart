@@ -9,4 +9,5 @@ class TaskBinding extends Bindings{
   void dependencies() {
   Get.lazyPut<TaskRepository>(()=> TaskRepositoryImpl());
   Get.lazyPut<TaskController>(()=> TaskController(taskRepository: Get.find<TaskRepository>()));
+  Get.lazyPut<StatsController>(()=> StatsController());
 }}
